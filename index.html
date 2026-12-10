@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="영어 회화 일상 표현 2" />
+  <title>영어 회화 일상 표현 2</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #0f172a;
+      --text: #1e293b;
+      --sub: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 헤더 */
+    header {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.4px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* 메인 컨트롤 버튼 */
+    .main-action-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .main-action-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* 퀴즈 카드 */
+    .quiz-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-card.active {
+      display: flex;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .day-tag {
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 10px;
+    }
+
+    .mode-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #d97706;
+      background: #fef3c7;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .korean-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .korean-label {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .korean-sentence {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent);
+      word-break: keep-all;
+    }
+
+    /* 입력 영역 */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .answer-input {
+      width: 100%;
+      padding: 15px 16px;
+      font-size: 16px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+      font-family: inherit;
+    }
+
+    .answer-input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .submit-btn {
+      flex: 2;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      background: #0f172a;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .submit-btn:active {
+      opacity: 0.9;
+    }
+
+    .next-btn {
+      flex: 1;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    /* 결과 표시 영역 */
+    .result-box {
+      display: none;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1.5px solid transparent;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .result-box.show {
+      display: flex;
+    }
+
+    .result-box.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .result-box.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .result-status {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .answer-reveal {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 12px;
+      border-radius: 10px;
+      color: var(--accent);
+      font-size: 15px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .answer-reveal .en-example {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+    }
+
+    .answer-reveal .pattern-info {
+      font-size: 13px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    /* 오답 보관함 */
+    .wrong-archive {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+      margin-top: 4px;
+    }
+
+    .archive-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .archive-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .count-pill {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: var(--sub);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .wrong-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .wrong-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff8f8;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .wrong-item:hover {
+      background: #fee2e2;
+    }
+
+    .wrong-item:active {
+      transform: scale(0.99);
+    }
+
+    .wrong-item-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .wrong-item-day {
+      font-size: 11px;
+      font-weight: 800;
+      color: #dc2626;
+      background: #ffffff;
+      border: 1px solid #fca5a5;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .empty-msg {
+      text-align: center;
+      font-size: 13px;
+      color: var(--sub);
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- 상단 타이틀 & 진도 -->
+    <header>
+      <span class="badge">OFFLINE ENGLISH STUDY</span>
+      <h1>영어 회화 일상 표현 2</h1>
+      <div class="progress-bar-wrap">
+        <span id="progressText">Day 1 / 100</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <button class="reset-link" onclick="resetProgress()" title="Day 1부터 처음부터 다시 시작">진도 초기화</button>
+      </div>
+    </header>
+
+    <!-- 오늘의 퀴즈 버튼 -->
+    <button class="main-action-btn" id="startQuizBtn" onclick="openDailyQuiz()">
+      &lt;오늘의 퀴즈&gt; 시작하기
+    </button>
+
+    <!-- 퀴즈 카드 영역 -->
+    <section class="quiz-card" id="quizCard">
+      <div class="quiz-top">
+        <span class="day-tag" id="dayLabel">Day 1</span>
+        <span class="mode-tag" id="modeLabel" style="display:none;">오답 복습 모드</span>
+      </div>
+
+      <!-- 한국어 예문만 출력 -->
+      <div class="korean-box">
+        <div class="korean-label">아래 한국어 문장을 영어로 작문해 보세요</div>
+        <div class="korean-sentence" id="koreanQuestion"></div>
+      </div>
+
+      <!-- 영문 입력칸 & 제출 버튼 -->
+      <div class="input-group">
+        <input
+          type="text"
+          id="userAnswer"
+          class="answer-input"
+          placeholder="영문으로 작문 후 제출을 누르세요..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        <div class="btn-row">
+          <button class="submit-btn" id="submitBtn" onclick="checkAnswer()">제출</button>
+          <button class="next-btn" id="nextBtn" onclick="goNextDay()">다음 Day →</button>
+        </div>
+      </div>
+
+      <!-- 정답/오답 결과 & 정답 예문 표시 -->
+      <div class="result-box" id="resultBox">
+        <div class="result-status" id="resultStatus"></div>
+        <div class="answer-reveal">
+          <div class="en-example" id="correctEnglish"></div>
+          <div class="pattern-info" id="patternGuide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 오답 보관함 (맨 아래) -->
+    <section class="wrong-archive">
+      <div class="archive-header">
+        <div class="archive-title">
+          <span>오답 보관함</span>
+          <span class="count-pill" id="wrongCount">0</span>
+        </div>
+        <span style="font-size: 11px; color: #64748b;">클릭하면 퀴즈로 이동</span>
+      </div>
+      <ul class="wrong-list" id="wrongList">
+        <li class="empty-msg">아직 저장된 오답 예문이 없습니다.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // 영어 회화 일상 표현 2 전체 데이터 (Day 1 ~ Day 100)
+    const PATTERNS = [
+      { day: 1, pattern: "be starting to like ~ (~를 좋아하기 시작하다/~에 정들다)", en: "You are starting to like the gym.", ko: "드디어 헬스장에 정들었나 봐." },
+      { day: 2, pattern: "be not on ~ (~를 하지 않다/~에 계정이 없다)", en: "I'm not on social media.", ko: "난 SNS 같은 거 안 해." },
+      { day: 3, pattern: "Where do you keep ~? (~는 어디에 둬/보관해?)", en: "Where do you keep your beans?", ko: "커피 원두 어딨어?" },
+      { day: 4, pattern: "don't seem very ~ (영 ~해 보이지 않다/별로 ~한 것 같지 않다)", en: "You don't seem very excited.", ko: "반응이 영 시원치 않다." },
+      { day: 5, pattern: "can't eat anything ~ (~한 것은 아무것도 못 먹다)", en: "My mom can't eat anything spicy.", ko: "엄마는 매운 음식을 못 드셔." },
+      { day: 6, pattern: "be missing something (뭔가 빠진 것 같다/허전하다/싱겁다)", en: "I think it's missing something.", ko: "음식이 싱거운 것 같아." },
+      { day: 7, pattern: "I wish I were ~ (내가 ~라면 좋을 텐데/부럽다)", en: "I wish I were you.", ko: "부러워." },
+      { day: 8, pattern: "~ interests me (~가 나에게 흥미롭다/관심이 간다)", en: "Your resume interests me.", ko: "이력서가 흥미롭더군요." },
+      { day: 9, pattern: "be a few days old (~한지 며칠 안 되다/며칠 된 거다)", en: "The video is a few days old.", ko: "올린 지 얼마 안 된 영상이다." },
+      { day: 10, pattern: "Don't wait up for ~ (자지 않고 ~를 기다리지 마/먼저 자)", en: "Don't wait up for me.", ko: "기다리지 말고 먼저 자." },
+      { day: 11, pattern: "be not a big fan of ~ (~를 별로 안 좋아하다)", en: "I'm not a big fan of camping.", ko: "난 캠핑을 별로 안 좋아해." },
+      { day: 12, pattern: "There must be ~ (분명히 ~가 있을 것이다)", en: "There must be another way.", ko: "분명히 다른 방법이 있을 거예요." },
+      { day: 13, pattern: "be gonna lose ~ (~를 잃게 생겼다/뺏기겠다)", en: "We're gonna lose our table.", ko: "이러다 예약이 취소되겠어." },
+      { day: 14, pattern: "be on one's own (알아서 하다/혼자 힘으로 하다)", en: "They told me I'm on my own.", ko: "저보고 알아서 하래요." },
+      { day: 15, pattern: "be out of ~ (~가 다 떨어지다/~가 더 이상 없다)", en: "I'm out of options.", ko: "더 이상 방법이 없다." },
+      { day: 16, pattern: "don't carry ~ anymore (이제 더 이상 ~를 안 들고 다니다)", en: "I don't carry cash anymore.", ko: "이제 현금은 안 들고 다녀." },
+      { day: 17, pattern: "When do I get to ~? (내가 언제 ~해 볼 수 있어/기회가 생겨?)", en: "When do I get to see your yearbook?", ko: "네 졸업앨범 언제 보여 줄 거야?" },
+      { day: 18, pattern: "You never know (혹시 모르잖아/사람 일은 모르는 거야)", en: "You never know.", ko: "대중교통 손잡이 잡을 때, 혹시 모르니까." },
+      { day: 19, pattern: "be supposed to ~ (원래 ~하기로 되어 있다/~해야 한다)", en: "You are supposed to meet me at the cafe.", ko: "원래 카페에서 만나기로 했잖아요." },
+      { day: 20, pattern: "As soon as S+V, S+V (~하자마자 바로 ~하다)", en: "As soon as I texted her, she called me back.", ko: "문자를 보내자마자 바로 전화가 왔다." },
+      { day: 21, pattern: "don't care about ~ (~에 관심 없다/신경 안 쓴다)", en: "I don't care about money.", ko: "나는 돈에 관심 없어." },
+      { day: 22, pattern: "serve the best ~ in town (이 동네에서 최고로 맛있는 ~를 팔다)", en: "The cafe serves the best coffee in town.", ko: "여기 커피가 이 동네에서 최고다." },
+      { day: 23, pattern: "This isn't going to change ~ (이렇게 한다고 ~가 변하지는 않는다)", en: "This isn't going to change my mind.", ko: "이렇게 한다고 내 마음은 변하지 않아." },
+      { day: 24, pattern: "be out of here in ~ (~후에 여기서 나갈/출발할 거다)", en: "We're out of here in half an hour.", ko: "우린 30분 뒤에 출발할 거야." },
+      { day: 25, pattern: "can't thank someone enough (~에게 말로 다 표현할 수 없을 만큼 고맙다)", en: "I can't thank you enough.", ko: "정말 고맙다." },
+      { day: 26, pattern: "~ can make your life easier (~하면 삶이 편해진다)", en: "Working from home can make your life easier.", ko: "재택근무하면 삶이 편해진다." },
+      { day: 27, pattern: "~ is optional (~는 선택 사항이다/해도 그만 안 해도 그만이다)", en: "Marriage is optional.", ko: "결혼은 해도 그만 안 해도 그만이야." },
+      { day: 28, pattern: "don't know if works for me (~에 시간이 될지/괜찮을지 모르겠다)", en: "I don't know if Saturday works for me.", ko: "토요일에 시간이 될지 모르겠어요." },
+      { day: 29, pattern: "love sleeping in on ~ (~요일에 늦잠 자는 걸 좋아하다)", en: "I love sleeping in on Sundays.", ko: "난 일요일에 늦잠 자는 걸 좋아해." },
+      { day: 30, pattern: "be trying to get more comfortable with ~ (~에 좀 더 익숙해지려고/편해지려고 하다)", en: "I'm trying to get more comfortable with failure.", ko: "실패에 좀 더 익숙해지려고요." },
+      { day: 31, pattern: "I'm going to have to ~ (어쩔 수 없이 ~해야 할 것 같다)", en: "I'm sorry but I'm going to have to say no.", ko: "미안한데 거절해야 할 거 같아." },
+      { day: 32, pattern: "Can wait? (~는 나중에/이따가 해도 돼?/꼭 지금 해야 돼?)", en: "Can this wait?", ko: "꼭 지금 해야 돼?" },
+      { day: 33, pattern: "be getting more popular (점점 대중화되다/인기가 많아지다)", en: "I think electric cars are getting more popular.", ko: "전기차가 점점 대중화되고 있는 거 같다." },
+      { day: 34, pattern: "make sure it works out (꼭 잘 되도록/해결되도록 하다)", en: "I'll make sure it works out.", ko: "꼭 되도록 해 볼게요." },
+      { day: 35, pattern: "never unless S+V (~하지 않고서는 절대 ...하지 않다)", en: "I never buy pants unless I can try them on first.", ko: "바지를 입어보지 않고서는 절대 사지 않는다." },
+      { day: 36, pattern: "can't see myself ~ing (내가 ~하는 모습이 상상/엄두가 안 나다)", en: "I can't see myself living in Seoul.", ko: "서울에 살 엄두가 안 나." },
+      { day: 37, pattern: "Things go ~ (일이 ~하게 흘러가다/상황이 ~되다)", en: "Things go wrong.", ko: "일이 꼬일 때가 있다." },
+      { day: 38, pattern: "owe someone a ~ (~에게 ...를 빚지다/해줘야 한다)", en: "I owe her a call.", ko: "전화해야겠다." },
+      { day: 39, pattern: "~ never goes away (~는 절대 사라지지 않는다)", en: "Your Korean accent never goes away.", ko: "한국 억양은 절대 사라지지 않는다." },
+      { day: 40, pattern: "Maybe it's best if ~ (~하는 게 좋을 것 같다/최선일 것 같다)", en: "Maybe it's best if we have our own space for now.", ko: "지금은 서로 시간을 갖는 게 좋을 것 같다." },
+      { day: 41, pattern: "have someone's ~ (~의 ...를 닮았다/물려받았다)", en: "I have my mother's nose.", ko: "내 코는 엄마 코 닮았어." },
+      { day: 42, pattern: "get a good deal (싸게/조건 좋게 잘 사다)", en: "I got a good deal.", ko: "싸게 샀어." },
+      { day: 43, pattern: "have on ... (...에 ~가 묻다/있다)", en: "You have sauce on your shirt.", ko: "셔츠에 소스가 묻었어." },
+      { day: 44, pattern: "How long have you been ~? (얼마나 오랫동안 ~상태였어?)", en: "How long have you been together?", ko: "둘이 만난 지 얼마나 됐어요?" },
+      { day: 45, pattern: "be quite a ~ (완전 ~이구나/~를 제법 잘하는구나)", en: "You are quite a photographer.", ko: "너 사진 잘 찍더라." },
+      { day: 46, pattern: "rely on to ... (...하기 위해 ~에 의존하다/기대다)", en: "I rely on my phone's alarm to wake me up.", ko: "휴대폰 알람 없으면 못 일어나." },
+      { day: 47, pattern: "When do you close? (몇 시에 닫아요/영업 끝나요?)", en: "When do you close?", ko: "카페 몇 시까지 영업해요?" },
+      { day: 48, pattern: "Be your own boss (스스로 사장이 되다/창업하다)", en: "Be your own boss.", ko: "창업하세요." },
+      { day: 49, pattern: "be in the right place at the right time (운이 좋다/시기와 장소가 딱 맞아떨어지다)", en: "Back then I was in the right place at the right time.", ko: "당시에 운이 좋았어요." },
+      { day: 50, pattern: "This is what we're gonna ~ (우리가 할 일은 이거다/이렇게 해보자)", en: "This is what we're gonna do.", ko: "이렇게 해보자." },
+      { day: 51, pattern: "~ comes out in ... (~가 ...에 나오다/출시되다)", en: "My book comes out in September.", ko: "내 책은 9월에 나와." },
+      { day: 52, pattern: "Let me show you ~ (내가 ~를 보여줄게/설명해줄게)", en: "Let me show you why.", ko: "그 이유를 설명해 드릴게요." },
+      { day: 53, pattern: "Fewer people are ~ing (~하는 사람의 수가 줄고 있다)", en: "Fewer people are having children.", ko: "아이를 갖는 사람의 수가 줄고 있다." },
+      { day: 54, pattern: "didn't until ... (...가 될 때까지/해서야 비로소 ~하다)", en: "I didn't like coffee until I was in my 30s.", ko: "30대가 될 때까지 커피를 안 좋아했다." },
+      { day: 55, pattern: "get that a lot (그런 얘기/칭찬 많이 듣다)", en: "I get that a lot.", ko: "그런 얘기 많이 들어요." },
+      { day: 56, pattern: "be the first one to ~ (제일 먼저 ~하는 사람이 되다)", en: "You will be the first one to know.", ko: "제일 먼저 알려 드릴게요." },
+      { day: 57, pattern: "take work (~는 힘들다/노력이 필요하다)", en: "Relationships take work.", ko: "관계는 힘든 법이야." },
+      { day: 58, pattern: "can't stick to very long (~를 오래 꾸준히 못 하다/작심삼일이다)", en: "I can't stick to anything very long.", ko: "나 작심삼일이야." },
+      { day: 59, pattern: "Good to know (알아두면 좋겠네/유용한 정보네)", en: "Good to know.", ko: "알아두면 좋겠네요." },
+      { day: 60, pattern: "don't have favorites (편애하지 않다/특정 누군가만 좋아하지 않다)", en: "I don't have favorites.", ko: "엄마는 누구 하나만 좋아하지 않아." },
+      { day: 61, pattern: "be still working on it (여전히 노력/진행 중이다/아직 멀었다)", en: "I'm still working on it.", ko: "아직 갈 길이 멀어요." },
+      { day: 62, pattern: "That's not where ~ go (거긴 ~가 갈/있을 자리가 아니다)", en: "That's not where the socks go.", ko: "양말 거기 두지 말랬지." },
+      { day: 63, pattern: "might be underdressed (너무 대충 입고 온 것 같다/옷차림이 격식에 안 맞다)", en: "I think we might be underdressed.", ko: "우리 너무 대충 입고 온 거 같아." },
+      { day: 64, pattern: "~ were taken so S+V (~가 꽉 차서/사용 중이라 ...해야 했다)", en: "All the washing machines were taken so I had to wait.", ko: "세탁기가 전부 사용 중이라 기다려야 했어." },
+      { day: 65, pattern: "would rather be ~ (솔직히 차라리 ~가 되고 싶다/하는 게 낫다)", en: "Honestly I would rather be your age again.", ko: "솔직히 다시 네 나이로 돌아가고 싶어." },
+      { day: 66, pattern: "can tell when ~ (~할 때를 알 수 있다/티가 나서 알아채다)", en: "I can tell when something's wrong.", ko: "무슨 문제 있는 거 알아요." },
+      { day: 67, pattern: "be not familiar with ~ (~를 잘 모르다/익숙하지 않다)", en: "I'm not familiar with these musicians.", ko: "이 뮤지션들은 나 잘 몰라." },
+      { day: 68, pattern: "don't mind ~ing sometimes but not all the time (가끔 ~하는 건 괜찮은데 매번은 좀 그렇다)", en: "I don't mind helping out sometimes but not all the time.", ko: "가끔 도와주는 건 괜찮은데 매번 그러긴 좀 그렇다." },
+      { day: 69, pattern: "~ went to someone else (~가 다른 사람에게 넘어갔다/돌아갔다)", en: "I didn't get the promotion. It went to someone else.", ko: "승진을 못 해서 다른 사람에게 넘어갔다." },
+      { day: 70, pattern: "find it doable (그게 할 만하다고/가능하다고 생각하다)", en: "It's challenging but I find it doable.", ko: "그 일은 어렵지만 할 수 있다고 생각한다." },
+      { day: 71, pattern: "Is healthy? (~가 건강에 좋나?)", en: "Is soy milk healthy?", ko: "두유가 건강에 좋을까?" },
+      { day: 72, pattern: "talk about ~ over ... (...하면서/먹으면서 ~에 대해 얘기하다)", en: "We talked about my raise over lunch.", ko: "점심 먹으면서 내 연봉 인상에 관해 얘기했다." },
+      { day: 73, pattern: "come naturally to ~ (~에게 자연스럽게 되다/체질이다/타고나다)", en: "It just comes naturally to me.", ko: "그냥 타고난 거 같아." },
+      { day: 74, pattern: "wanted to have a quick chat before ~ (~하기 전에 잠깐 얘기하고 싶었다)", en: "I just wanted to have a quick chat before you head to work.", ko: "너 출근하기 전에 잠깐 얘기하고 싶어서." },
+      { day: 75, pattern: "Not surprisingly ~ (역시나/놀랍지 않게도 ~하다)", en: "Not surprisingly all of the tables at this Starbucks are taken.", ko: "역시나 이 스타벅스도 자리가 하나도 없네." },
+      { day: 76, pattern: "be not part of our plan (우리 계획에 없던 일이다)", en: "This just wasn't part of our plan.", ko: "이건 우리 계획에 없던 일이었어." },
+      { day: 77, pattern: "Something's wrong with ~ (~가 이상하다/잘못됐다)", en: "Something's wrong with my sandwich.", ko: "샌드위치가 이상하다." },
+      { day: 78, pattern: "could eat that everyday (매일 먹을 수도 있을 만큼 맛있다)", en: "I could eat that everyday.", ko: "너무 맛있어서 매일 먹을 수도 있겠어요." },
+      { day: 79, pattern: "be through with ~ (~를 끝내다/마치다)", en: "I'm through with work at 5 p.m.", ko: "나는 오후 5시에 일을 마친다." },
+      { day: 80, pattern: "clean up after ~ (~의 뒤처리를 하다/똥을 치우다)", en: "You didn't clean up after your dog.", ko: "개 뒤처리를 안 하셨네요." },
+      { day: 81, pattern: "do everything I can to ~ (~하기 위해 최선을 다하다)", en: "I'll do everything I can to make this project a success.", ko: "이 프로젝트가 성공하도록 최선을 다할게." },
+      { day: 82, pattern: "be so relatable (정말 공감되다)", en: "That video is so relatable.", ko: "그 영상 진짜 공감된다." },
+      { day: 83, pattern: "cost the same (가격이 같다/비용이 똑같이 들다)", en: "Do they all cost the same?", ko: "전부 가격이 같나요?" },
+      { day: 84, pattern: "come across ~ (~를 우연히 발견하다)", en: "I was going through some things and I came across this.", ko: "뭘 좀 찾다가 이걸 발견했어." },
+      { day: 85, pattern: "have the room for a moment (잠깐 자리를 비켜주다/방을 쓰다)", en: "Can we have the room for a moment?", ko: "잠깐 자리 좀 비켜 줄래요?" },
+      { day: 86, pattern: "This isn't from ~, is it? (이거 ~에서 온/산 거 아니지?)", en: "This isn't from IKEA, is it?", ko: "이거 이케아 가구는 아니지?" },
+      { day: 87, pattern: "Is showing ... or something? (~에서 ...같은 걸 보여주나/방영하나?)", en: "Is Netflix showing F1 races or something?", ko: "넷플릭스에서 F1 경기 같은 것도 보여 줘?" },
+      { day: 88, pattern: "don't follow ~ (~에 관심 없다/챙겨보지 않다)", en: "I don't follow sports.", ko: "스포츠에 관심 없어." },
+      { day: 89, pattern: "nothing came to mind (아무것도 떠오르지 않았다)", en: "I thought hard about what to say but nothing came to mind.", ko: "무슨 말을 해야 할지 한참 고민했는데 딱히 떠오르지 않았다." },
+      { day: 90, pattern: "Is it right that ~? (~라는 게 맞나?)", en: "Is it right that this app is free to use?", ko: "이 앱 무료로 쓸 수 있다는 게 맞아?" },
+      { day: 91, pattern: "go bad (음식이 상하다)", en: "You can't refreeze this. It will go bad.", ko: "음식을 다시 얼리면 상할 거야." },
+      { day: 92, pattern: "make sure S+V (확실히 하다/반드시 ~인지 확인하다)", en: "I want to make sure I don't have any food in my teeth.", ko: "이 사이에 뭐 낀 거 없나 보려고." },
+      { day: 93, pattern: "That's a good one (그거 재밌네/완전 웃겨/말 되네)", en: "That's a good one.", ko: "완전 웃겨서 빵 터졌다." },
+      { day: 94, pattern: "come with ~ (~가 딸려오다/포함되어 있다)", en: "The room comes with free Wi-Fi and breakfast.", ko: "와이파이와 조식은 객실 요금에 포함돼 있어요." },
+      { day: 95, pattern: "find myself ~ing (나도 모르게 ~하고 있는 걸 발견하다)", en: "Sometimes I find myself staring at my phone's screen for too long.", ko: "가끔 보면 나도 모르게 그 핸드폰 화면만 한참 들여다보고 있다." },
+      { day: 96, pattern: "be passionate about ~ (~에 진심이다/열정적이다)", en: "He is very passionate about organizing.", ko: "그는 정리의 진심이야." },
+      { day: 97, pattern: "manage to ~ (겨우/힘들게 ~해내다)", en: "We managed to get tickets for the Seoul Jazz Festival.", ko: "서울 재즈 페스티벌 티켓을 겨우 힘들게 구했다." },
+      { day: 98, pattern: "for some reason (이상하게/왠지 모르게)", en: "I felt really tired today, for some reason.", ko: "이상하게 오늘따라 피곤했다." },
+      { day: 99, pattern: "The thing is ~ (문제는/실은 ~야)", en: "I'd like to go to Costco. The thing is I think they are closed this weekend.", ko: "나도 코스트코 가고 싶은데, 문제는 이번 주말에 문을 안 여는 것 같아." },
+      { day: 100, pattern: ", which is amazing (근데 그게 진짜 좋다/엄청나다)", en: "We usually use zip car, which is amazing.", ko: "우린 보통 집카를 이용하는데, 진짜 좋다." }
+    ];
+
+    const TOTAL_DAYS = PATTERNS.length; // 100
+    const STORAGE_KEY_DAY = "english_daily_expressions_2_current_day";
+    const STORAGE_KEY_WRONG = "english_daily_expressions_2_wrong_days";
+
+    let currentDay = 1; // 1 ~ 100 순차 진행 Day
+    let activeQuizDay = 1; // 현재 화면에 열린 문제의 Day
+    let isReviewMode = false; // 오답 보관함에서 클릭해 들어온 경우
+    let wrongDays = []; // 틀린 문제의 day 번호 배열
+
+    // 초기화
+    function init() {
+      const savedDay = parseInt(localStorage.getItem(STORAGE_KEY_DAY), 10);
+      if (savedDay >= 1 && savedDay <= TOTAL_DAYS) {
+        currentDay = savedDay;
+      }
+
+      try {
+        const savedWrong = JSON.parse(localStorage.getItem(STORAGE_KEY_WRONG));
+        if (Array.isArray(savedWrong)) {
+          wrongDays = savedWrong;
+        }
+      } catch (e) {
+        wrongDays = [];
+      }
+
+      updateProgressUI();
+      renderWrongList();
+
+      // 엔터키로 제출
+      document.getElementById("userAnswer").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkAnswer();
+        }
+      });
+    }
+
+    // 상단 진도율 업데이트
+    function updateProgressUI() {
+      document.getElementById("progressText").textContent = `Day ${currentDay} / ${TOTAL_DAYS}`;
+      const percent = Math.round((currentDay / TOTAL_DAYS) * 100);
+      document.getElementById("progressFill").style.width = percent + "%";
+    }
+
+    // <오늘의 퀴즈> 버튼 클릭
+    function openDailyQuiz() {
+      isReviewMode = false;
+      activeQuizDay = currentDay;
+      loadQuiz(activeQuizDay);
+    }
+
+    // 특정 Day 퀴즈 화면 표시 (한국어 예문만 표시)
+    function loadQuiz(dayNum) {
+      const item = PATTERNS.find(p => p.day === dayNum);
+      if (!item) return;
+
+      const quizCard = document.getElementById("quizCard");
+      quizCard.classList.add("active");
+
+      document.getElementById("dayLabel").textContent = `Day ${item.day}`;
+      const modeLabel = document.getElementById("modeLabel");
+      modeLabel.style.display = isReviewMode ? "inline-block" : "none";
+
+      // 한국어 예문만 출력
+      document.getElementById("koreanQuestion").textContent = item.ko;
+
+      // 입력창 및 결과창 초기화
+      const inputEl = document.getElementById("userAnswer");
+      inputEl.value = "";
+      inputEl.focus();
+
+      const resultBox = document.getElementById("resultBox");
+      resultBox.classList.remove("show", "correct", "wrong");
+
+      // 다음 버튼 문구 조정
+      const nextBtn = document.getElementById("nextBtn");
+      if (isReviewMode) {
+        nextBtn.textContent = "오늘 진도로";
+      } else {
+        nextBtn.textContent = dayNum < TOTAL_DAYS ? `Day ${dayNum + 1} →` : "처음(Day 1)으로";
+      }
+    }
+
+    // 영문 비교용 정규화 (구두점, 대소문자, 축약형, 띄어쓰기 허용)
+    function normalizeEnglish(str) {
+      return str
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/\bi'm\b/g, "i am")
+        .replace(/\byou're\b/g, "you are")
+        .replace(/\bhe's\b/g, "he is")
+        .replace(/\bshe's\b/g, "she is")
+        .replace(/\bit's\b/g, "it is")
+        .replace(/\bwe're\b/g, "we are")
+        .replace(/\bthey're\b/g, "they are")
+        .replace(/\bthat's\b/g, "that is")
+        .replace(/\bwhat's\b/g, "what is")
+        .replace(/\bthere's\b/g, "there is")
+        .replace(/\bsomething's\b/g, "something is")
+        .replace(/\bisn't\b/g, "is not")
+        .replace(/\bwasn't\b/g, "was not")
+        .replace(/\bdon't\b/g, "do not")
+        .replace(/\bdidn't\b/g, "did not")
+        .replace(/\bdoesn't\b/g, "does not")
+        .replace(/\bcan't\b/g, "cannot")
+        .replace(/\bi'll\b/g, "i will")
+        .replace(/\byou'll\b/g, "you will")
+        .replace(/\bhe'll\b/g, "he will")
+        .replace(/\bshe'll\b/g, "she will")
+        .replace(/\bit'll\b/g, "it will")
+        .replace(/\bwe'll\b/g, "we will")
+        .replace(/\bi'd\b/g, "i would")
+        .replace(/\byou'd\b/g, "you would")
+        .replace(/\bi've\b/g, "i have")
+        .replace(/\byou've\b/g, "you have")
+        .replace(/\bwe've\b/g, "we have")
+        .replace(/\blet's\b/g, "let us")
+        .replace(/\bgonna\b/g, "going to")
+        .replace(/\beveryday\b/g, "every day")
+        .replace(/\bzipcar\b/g, "zip car")
+        .replace(/[^a-z0-9\s]/g, "")
+        .replace(/\b5\s*p\s*m\b/g, "5 pm")
+        .replace(/\bwi\s*fi\b/g, "wifi")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    // 제출 버튼 클릭 -> 정답/오답 판별 & 정답 예문 표시
+    function checkAnswer() {
+      const userRaw = document.getElementById("userAnswer").value.trim();
+      if (!userRaw) {
+        alert("영문으로 작문을 입력해 주세요!");
+        document.getElementById("userAnswer").focus();
+        return;
+      }
+
+      const item = PATTERNS.find(p => p.day === activeQuizDay);
+      if (!item) return;
+
+      const isCorrect = normalizeEnglish(userRaw) === normalizeEnglish(item.en);
+
+      const resultBox = document.getElementById("resultBox");
+      const resultStatus = document.getElementById("resultStatus");
+      const correctEnglish = document.getElementById("correctEnglish");
+      const patternGuide = document.getElementById("patternGuide");
+
+      resultBox.classList.remove("correct", "wrong");
+      resultBox.classList.add("show", isCorrect ? "correct" : "wrong");
+
+      if (isCorrect) {
+        resultStatus.textContent = "⭕ 정답입니다! 훌륭해요.";
+        // 오답 보관함에 있던 문제라면 맞혔을 때 제거
+        if (wrongDays.includes(item.day)) {
+          wrongDays = wrongDays.filter(d => d !== item.day);
+          saveWrongDays();
+          renderWrongList();
+        }
+      } else {
+        resultStatus.textContent = "❌ 오답입니다. 다시 확인해 보세요!";
+        // 틀린 예문만 오답 보관함에 중복 없이 저장
+        if (!wrongDays.includes(item.day)) {
+          wrongDays.push(item.day);
+          wrongDays.sort((a, b) => a - b);
+          saveWrongDays();
+          renderWrongList();
+        }
+      }
+
+      // 정답이든 오답이든 정답 예문 표시
+      correctEnglish.textContent = `정답 예문: ${item.en}`;
+      patternGuide.textContent = `핵심 패턴 (Day ${item.day}): ${item.pattern}`;
+    }
+
+    // 다음 Day로 이동
+    function goNextDay() {
+      if (isReviewMode) {
+        isReviewMode = false;
+        activeQuizDay = currentDay;
+        loadQuiz(activeQuizDay);
+        return;
+      }
+
+      if (currentDay < TOTAL_DAYS) {
+        currentDay += 1;
+      } else {
+        currentDay = 1;
+      }
+      localStorage.setItem(STORAGE_KEY_DAY, String(currentDay));
+      updateProgressUI();
+      activeQuizDay = currentDay;
+      loadQuiz(activeQuizDay);
+    }
+
+    // 오답 보관함 저장
+    function saveWrongDays() {
+      localStorage.setItem(STORAGE_KEY_WRONG, JSON.stringify(wrongDays));
+    }
+
+    // 오답 보관함 렌더링 (한국어 예문으로 저장 및 표시)
+    function renderWrongList() {
+      const listEl = document.getElementById("wrongList");
+      const countEl = document.getElementById("wrongCount");
+      countEl.textContent = wrongDays.length;
+
+      if (wrongDays.length === 0) {
+        listEl.innerHTML = '<li class="empty-msg">아직 저장된 오답 예문이 없습니다.</li>';
+        return;
+      }
+
+      listEl.innerHTML = "";
+      wrongDays.forEach(dayNum => {
+        const item = PATTERNS.find(p => p.day === dayNum);
+        if (!item) return;
+
+        const li = document.createElement("li");
+        li.className = "wrong-item";
+        li.onclick = () => {
+          isReviewMode = true;
+          activeQuizDay = item.day;
+          loadQuiz(item.day);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "wrong-item-text";
+        textSpan.textContent = item.ko;
+
+        const dayBadge = document.createElement("span");
+        dayBadge.className = "wrong-item-day";
+        dayBadge.textContent = `Day ${item.day} 복습`;
+
+        li.appendChild(textSpan);
+        li.appendChild(dayBadge);
+        listEl.appendChild(li);
+      });
+    }
+
+    // 진도 초기화 (Day 1부터 다시 시작)
+    function resetProgress() {
+      if (!confirm("진도를 Day 1로 초기화할까요? (오답 보관함은 유지됩니다)")) return;
+      currentDay = 1;
+      localStorage.setItem(STORAGE_KEY_DAY, "1");
+      updateProgressUI();
+      if (document.getElementById("quizCard").classList.contains("active")) {
+        isReviewMode = false;
+        activeQuizDay = 1;
+        loadQuiz(1);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
